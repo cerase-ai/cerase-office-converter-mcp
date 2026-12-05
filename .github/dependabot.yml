@@ -8,6 +8,12 @@ updates:
     schedule: { interval: weekly }
     open-pull-requests-limit: 1
     labels: [deps, python]
+    # server.py builds on mcp.server.fastmcp.FastMCP, which the 2.x SDK renamed,
+    # so a major bump builds an image that fails at import. It moves together with
+    # the rename in server.py and an mcp-proxy release that imports under 2.x.
+    ignore:
+      - dependency-name: mcp
+        update-types: ["version-update:semver-major"]
     groups:
       python:
         patterns: ["*"]
