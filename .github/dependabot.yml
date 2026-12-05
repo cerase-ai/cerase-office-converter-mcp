@@ -12,8 +12,10 @@ updates:
     # so a major bump builds an image that fails at import. It moves together with
     # the rename in server.py and an mcp-proxy release that imports under 2.x.
     ignore:
+      # A version range, not update-types: on a requirements range Dependabot
+      # widens the bound to the new major without counting it as one.
       - dependency-name: mcp
-        update-types: ["version-update:semver-major"]
+        versions: [">=2"]
     groups:
       python:
         patterns: ["*"]
