@@ -2,3 +2,4 @@
 # Re-sync from cerase-core:  ./scripts/sync-tooling.sh
 # The first divergence between two copies is otherwise silent.
 a2b451833201ef1bdb11f0c9a47c18bd500eb301d67af264438a48a35b7b8257  scripts/ghcr-retention.sh
+ff05611ade64b743d54084d35effd4b63dbf58b974a61bc50b70d70303aafbed  scripts/lock-satisfies.py

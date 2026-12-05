@@ -78,6 +78,16 @@ jobs:
           sha256sum -c scripts/readme-tools-check.sha256
           python3 scripts/readme-tools-check.py
 
+      # The image installs requirements.lock, and Dependabot rewrites only
+      # requirements.txt, so its pull request could pass every other check while
+      # asking for a version the image never runs. The script is cerase-core's,
+      # copied here by its scripts/sync-tooling.sh, and runs after its pin.
+      - name: requirements.lock pins a version every range in requirements.txt allows
+        run: |
+          set -euo pipefail
+          sha256sum --check scripts/TOOLING.sha256 scripts/TOOLING.seal
+          ./scripts/lock-satisfies.py
+
   test:
     runs-on: ubuntu-latest
     steps:
