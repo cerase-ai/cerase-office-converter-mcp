@@ -16,6 +16,15 @@ updates:
       # widens the bound to the new major without counting it as one.
       - dependency-name: mcp
         versions: [">=2"]
+      # mcp-proxy 0.13 checks the Host header and refuses a connector reached
+      # by its compose service name, which is how the appliance reaches this one;
+      # httpx stays on 0.28 because httpx-auth, which every mcp-proxy release
+      # requires, pins it there. Both move with a relock, never inside the
+      # grouped bump.
+      - dependency-name: mcp-proxy
+        versions: [">=0.13"]
+      - dependency-name: httpx
+        versions: [">=0.29"]
     groups:
       python:
         patterns: ["*"]
